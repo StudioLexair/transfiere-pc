@@ -85,6 +85,7 @@ PORT=9000 python3 server.py           # puerto por variable de entorno
 
 | Problema | Solución |
 |---|---|
+| El enlace tarda en abrirse | Normal: el dominio del túnel tarda **1-4 minutos** en propagarse. Espera y recarga. |
 | No aparece la URL pública | Comprueba tu conexión a Internet y reintenta. Si usas un proxy/VPN corporativo, prueba sin él. |
 | "Python no se reconoce" en Windows | reinstala Python marcando *Add Python to PATH*, o usa `py lanzar.py`. |
 | La descarga desde el móvil va lenta | La velocidad la marca tu **línea de subida** de la PC (el túnel viaja por ella). |

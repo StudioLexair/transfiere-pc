@@ -22,6 +22,7 @@ import os
 import platform
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tarfile
@@ -115,6 +116,13 @@ def main():
     # Consola o tubería: queremos el enlace visible enseguida, sin búfer.
     try:
         sys.stdout.reconfigure(line_buffering=True)
+    except Exception:
+        pass
+    # Si el sistema nos detiene (SIGTERM), cerramos hijo e hijo tunnel limpio.
+    def _salir(*_):
+        raise KeyboardInterrupt
+    try:
+        signal.signal(signal.SIGTERM, _salir)
     except Exception:
         pass
     folder, port, open_browser = parse_args()
