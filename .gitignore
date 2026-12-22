@@ -1,0 +1,7 @@
+# Archivos subidos por los usuarios (no subir al repo)
+uploads/*
+!uploads/.gitkeep
+
+__pycache__/
+*.pyc
+.DS_Store
