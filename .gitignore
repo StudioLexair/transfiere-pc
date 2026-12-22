@@ -5,3 +5,9 @@ uploads/*
 __pycache__/
 *.pyc
 .DS_Store
+
+# Cloudflare / Node
+node_modules/
+.wrangler/
+.dev.vars
+*.log

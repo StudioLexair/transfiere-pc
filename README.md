@@ -1,8 +1,18 @@
 # ⇄ TransfierePC — Tu nube local (PC ⇄ Móvil)
 
 Una página web que se lanza en tu PC. Subes películas o cualquier archivo desde la PC
-(o desde el móvil) y los **descargas o reproduces en streaming desde el móvil**,
-todo en tu red WiFi de casa. Sin cuentas, sin nube de terceros, sin dependencias.
+(o desde el móvil) y los **descargas o reproduces en streaming desde el móvil**.
+Sin cuentas, sin nube de terceros, sin dependencias.
+
+## 📶 ¿Cable + WiFi? ¿Funcionan juntos?
+
+**Sí, si van al mismo router.** Que la laptop vaya por cable Ethernet y el móvil por
+WiFi **no importa**: ambos quedan en la misma red local (ej. `192.168.1.x`) y se ven
+entre sí. La versión local (`server.py`) funciona en ese caso.
+
+**Si son redes distintas** (routers diferentes, o el móvil con datos), usa la
+**versión Cloudflare** de la carpeta [`cloudflare/`](cloudflare/README.md):
+se publica en Internet y ambos entran desde cualquier red.
 
 ## 🚀 Cómo usarlo
 
