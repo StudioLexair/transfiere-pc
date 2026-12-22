@@ -1,8 +1,8 @@
 @echo off
-title TransfierePC - Tu nube local
+title TransfierePC - Transferencia directa PC movil
 cd /d %~dp0
-echo Arrancando TransfierePC...
-python server.py
+echo Arrancando TransfierePC (servidor + tunel directo)...
+python lanzar.py %*
 if errorlevel 1 (
   echo.
   echo No se pudo arrancar. Asegurate de tener Python 3 instalado:

@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """
-TransfierePC - Tu nube local
-Servidor para subir / descargar / reproducir archivos entre tu PC y tu móvil
-en la misma red WiFi. Sin dependencias externas: solo Python 3 (stdlib).
+TransfierePC - Servidor de transferencia directa PC ⇄ Móvil
+Sirve una carpeta de esta PC por HTTP: el móvil la ve, descarga o
+reproduce en streaming. Sin dependencias externas: solo Python 3 (stdlib).
+
+Los archivos se sirven DIRECTO desde el disco de esta PC; no se guarda
+nada en la nube. Para acceso desde cualquier red usa `lanzar.py`
+(arranca este servidor + un túnel público de Cloudflare).
 
 Uso:
-    python3 server.py          # puerto 8000 por defecto
-    python3 server.py 8080     # puerto personalizado
-    PORT=9000 python3 server.py
+    python3 server.py                    # carpeta uploads/, puerto 8000
+    python3 server.py "D:/Películas"     # carpeta concreta
+    python3 server.py "D:/Películas" 9000
+    python3 server.py 8080               # solo puerto (carpeta por defecto)
 """
 import os
 import sys
@@ -20,11 +25,29 @@ from datetime import datetime
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PUBLIC_DIR = os.path.join(BASE_DIR, "public")
-UPLOAD_DIR = os.path.join(BASE_DIR, "uploads")
-os.makedirs(UPLOAD_DIR, exist_ok=True)
-os.makedirs(PUBLIC_DIR, exist_ok=True)
 
-PORT = int(os.environ.get("PORT", sys.argv[1] if len(sys.argv) > 1 else "8000"))
+
+def parse_args():
+    """Argumentos: [carpeta] [puerto]. Un valor numérico = puerto."""
+    folder = os.environ.get("TRANSFERE_FOLDER")
+    port = os.environ.get("PORT")
+    for arg in sys.argv[1:]:
+        if arg.isdigit():
+            port = arg
+        elif not folder:
+            folder = arg
+    if folder:
+        folder = os.path.abspath(os.path.expanduser(folder))
+        if not os.path.isdir(folder):
+            sys.exit(f"❌ La carpeta no existe: {folder}")
+    else:
+        folder = os.path.join(BASE_DIR, "uploads")
+        os.makedirs(folder, exist_ok=True)
+    return folder, int(port or 8000)
+
+
+UPLOAD_DIR, PORT = parse_args()
+os.makedirs(PUBLIC_DIR, exist_ok=True)
 
 
 def get_lan_ip():
@@ -251,11 +274,12 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
     print("=" * 55)
-    print("  TransfierePC - Tu nube local")
+    print("  TransfierePC - Transferencia directa PC ⇄ Móvil")
     print("=" * 55)
     print(f"  En esta PC:   http://localhost:{PORT}")
-    print(f"  En tu móvil:  http://{LAN_IP}:{PORT}   <- misma WiFi")
+    print(f"  Misma WiFi:   http://{LAN_IP}:{PORT}")
     print(f"  Carpeta:      {UPLOAD_DIR}")
+    print("  (Para entrar desde cualquier red, ejecuta: python3 lanzar.py)")
     print("  Ctrl + C para detener")
     print("=" * 55)
     try:
